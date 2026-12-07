@@ -1,0 +1,26 @@
+@import url("https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css");
+
+:root {
+  --bg-color: #15130f;
+  --accent: #c49a56;
+  --background-color: var(--bg-color);
+  --primary-color: var(--accent);
+  --font-color: #e1d7c4;
+  --secondary-color: #aaa08e;
+  --invert-font-color: var(--bg-color);
+  color-scheme: dark;
+  background: var(--background-color);
+  color: var(--font-color);
+}
+
+.site-header {
+  border-bottom: 2px solid var(--secondary-color);
+}
+
+#collection {
+  border-top: 2px solid var(--secondary-color);
+}
+
+.work + .work {
+  border-top: 2px dotted var(--secondary-color);
+}
