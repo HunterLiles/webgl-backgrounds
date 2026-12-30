@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Hunter Liles" />
+    <title>Contour lines</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../script.js" defer></script>
+  </head>
+
+  <body class="artwork">
+    <canvas
+      id="background"
+      data-shader="../shaders/contour-lines.glsl"
+    ></canvas>
+
+    <header class="container site-header">
+      <a href="../index.html">Gallery</a>
+      <nav>
+        <a href="wave.html" rel="next">Next</a>
+      </nav>
+    </header>
+
+    <main class="container artwork-caption">
+      <p id="shader-error" role="status" hidden>
+        Shader failed to load (how unfortunate)...
+      </p>
+      <h1>Wave</h1>
+      <p>
+        Simple noise making a random height field. That height field is then
+        mapped to lines just like how the ascii waves are just mapped to ascii
+        characters. The mouse has a faked gravity effect to 'push' lines down
+        and to warp them around it.
+      </p>
+    </main>
+  </body>
+</html>

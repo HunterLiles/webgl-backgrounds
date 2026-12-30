@@ -21,7 +21,7 @@ uniform vec2 u_mouse;
 
 out vec4 fragColor;
 
-vec3 wave(vec2 p, vec2 mouse) {
+vec3 wave(vec2 p) {
   vec2 original = p;
 
   // Domain warping for weirdness
@@ -38,12 +38,12 @@ vec3 wave(vec2 p, vec2 mouse) {
   return vec3(original, height);
 }
 
-vec3 tangentNormal(vec3 p, vec2 mouse) {
+vec3 tangentNormal(vec3 p) {
   // Defining its partials along x and y
   float e = 0.005;
 
-  vec3 px = wave(p.xy + vec2(e, 0.0), mouse) - p;
-  vec3 py = wave(p.xy + vec2(0.0, e), mouse) - p;
+  vec3 px = wave(p.xy + vec2(e, 0.0)) - p;
+  vec3 py = wave(p.xy + vec2(0.0, e)) - p;
 
   return normalize(cross(px, py));
 }
@@ -63,10 +63,9 @@ vec3 color(vec3 obj, vec3 normal) {
 void main() {
   // Needs to be the same coordinate space
   vec2 p = (gl_FragCoord.xy - u_resolution * 0.5) / u_resolution.y;
-  vec2 mouse = (u_mouse - u_resolution * 0.5) / u_resolution.y;
 
-  vec3 obj = wave(p, mouse);
-  vec3 normal = tangentNormal(obj, mouse);
+  vec3 obj = wave(p);
+  vec3 normal = tangentNormal(obj);
 
   vec3 color = color(obj, normal);
   fragColor = vec4(color, 1.0);
